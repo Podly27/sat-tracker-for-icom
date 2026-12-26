@@ -1,4 +1,4 @@
-# IC-9700 — SAT TRACKER 0.66
+# IC-9700 — SAT TRACKER 0.67
 
 ![SAT TRACKER showing satellite pass information on IC-9700 (0.64 screenshot)](../../docs/images/sat-ic9700.png)
 
@@ -48,6 +48,16 @@ Downlink is on MAIN, uplink on SUB. Doppler correction also runs during operator
 Updates must replace **SAT.APP and both BIN modules together**. Keep your CFG, TLS state and orbital files. The former standalone `SATNET.APP` updater is no longer needed. SAT CHECK and other development tools are not required.
 
 If LAN fails, valid saved data up to seven days old can be used. A first run without internet or saved data cannot track. On an update error, `SATNET.LOG` on the card helps identify the failure; do not share TLS seed files. If “Module missing/invalid” appears, reinstall the complete matching app set.
+
+## Startup troubleshooting
+
+Version 0.67 keeps **START FAILED** and the first failed radio check on the Apps panel until you press **STOP**. Older versions could replace the reason with `App returned -11`. Note the message, press STOP, correct the setting and restart. Check both MAIN and SUB. For a mode warning, use LSB, USB, AM or FM on both sides. For `No stable RX baseline`, release PTT and retry in stable receive.
+
+A failed LAN update still allows tracking with usable saved orbits. If the panel says `LAN offline / no usable orbit`, check UTC, reconnect LAN and restart, or [update the SD card offline](../../docs/TLE.md). A radio check failure and an orbit update failure have separate messages.
+
+If the problem persists, copy `SATLIVE.LOG` before restarting. Include the app and firmware versions, the panel message and any `PREFLIGHT` and `REFUSED` lines in [issue #3](https://github.com/Podly27/sat-tracker-for-icom/issues/3). Never upload `SATNET.S0` or `SATNET.S1`.
+
+During an IC-9700 test with SAT disabled, the panel kept `Enable SAT / DUAL` visible until STOP. After SAT/DUAL was enabled, the tracker updated all five satellites over LAN and calculated Doppler targets for SO-131. Offline startup with saved orbits was tested in ARM emulation.
 
 ## Changes in 0.66
 
