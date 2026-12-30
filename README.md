@@ -1,5 +1,10 @@
 # SAT Tracker for Icom
 
+> [!WARNING]
+> **IC-9700 users: do not update to Icom firmware 1.60 if you want to keep using SAT Tracker.**
+> [Icom confirms](https://www.icomjapan.com/support/firmware_driver/4836/) that after installing 1.60 you cannot return to 1.50 or earlier.
+> The current IC-9700 E build requires SQ6EMM `9700E150_20261119v14` based on Icom 1.50.
+
 FM satellite tracking on **IC-705** and **IC-9700**, using SQ6EMM firmware **20261119v14**. SAT selects a satellite pass, calculates Doppler correction and adjusts the uplink/downlink frequencies. Profiles for ISS, SO-50, AO-91, AO-123 and SO-131 are included.
 
 **SAT never keys PTT. Use STOP before switching off the radio**, and check that the original frequencies and modes have returned. EXIT only hides the running app.

@@ -1,5 +1,10 @@
 # IC-9700 — SAT TRACKER 0.67
 
+> [!WARNING]
+> **IC-9700 users: do not update to Icom firmware 1.60 if you want to keep using SAT Tracker.**
+> [Icom confirms](https://www.icomjapan.com/support/firmware_driver/4836/) that after installing 1.60 you cannot return to 1.50 or earlier.
+> The current IC-9700 E build requires SQ6EMM `9700E150_20261119v14` based on Icom 1.50.
+
 ![SAT TRACKER showing satellite pass information on IC-9700 (0.64 screenshot)](../../docs/images/sat-ic9700.png)
 
 Requires **IC-9700 E / Icom 1.50 base with SQ6EMM 9700E150_20261119v14**, including its matching ICAP runtime files. Obtain these from [SQ6EMM](https://github.com/sq6emm/icom-custom-firmware); they are not included here. This app is not for IC-705.
