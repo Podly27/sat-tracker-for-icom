@@ -44,6 +44,8 @@ The IC-705 uses Wi-Fi for orbital updates. Its native SAT DECODE window shows pa
 
 ## IC-9700
 
+**[Choose satellites in SAT.CFG](docs/CONFIG.md#ic-9700-quick-start)** · The five supplied profiles are editable. Enable 1–8 at a time, comment out unused rows with `#` and put preferred satellites first for overlapping passes. For a single target, leave only its row enabled. Restart SAT TRACKER after saving the file.
+
 ![SAT TRACKER on IC-9700 (0.64 screenshot)](docs/images/sat-ic9700.png)
 
 Start **SAT TRACKER** from Apps. It downloads orbital data over LAN, then starts tracking automatically. If the download fails, it tries valid saved data. No separate updater or PC/NAS gateway is needed during operation.
