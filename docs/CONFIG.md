@@ -1,12 +1,44 @@
 # Choosing satellites with SAT.CFG
 
+## Windows Setup 1.5 satellite editor
+
+[Download Windows Setup 1.5 for Windows 11 (ZIP)](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-setup-1.5-windows11-preview/SAT-Tracker-Setup-1.5-Windows11.zip) · [Release notes and checksums](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-setup-1.5-windows11-preview)
+
+Use the editor on your PC to choose **1–8 active satellites from up to 20 cross-band FM profiles**. It edits `IC-9700/Apps/SAT.CFG` for IC-9700 E or `IC-705/Apps/SAT.CFG` for IC-705 E/J. If SAT is already installed, you can change the list without reinstalling.
+
+1. Press **STOP**, wait for the radio settings to return, then power off. Insert the SD card into your PC and back it up.
+2. Extract the ZIP and run `SAT-Tracker-Setup.exe`. Click **Refresh**, check the drive letter, model and region, then click **Edit satellites**. If the card contains both radios, select the one you want to configure.
+3. Tick **Use** or press **Space** on a row to toggle it. Setup keeps your existing selection. A new configuration starts with five active profiles. If eight are already active, clear one before enabling another.
+4. Select a row and click **Move up** or **Move down**. Check the **Rank** column. Only enabled rows get a rank, and **1** is the highest priority.
+5. Click **Save to SD card**. Review the file path and priority order, then confirm. Setup backs up the previous file in a `SAT-backup-...` folder under the selected radio and writes disabled rows with a leading `#`. Reopen the editor to verify your selection. **Cancel** discards unsaved changes.
+6. Saving changes only `SAT.CFG`. For a first installation or to fetch fresh [orbits](TLE.md) on your PC, enable **Download current orbits** and click **Install 0.73** (IC-9700) or **Install 0.46** (IC-705). Setup keeps your saved list.
+7. Safely eject the card and return it to the radio. Start in receive mode. On IC-705, run **CHECK** first.
+
+### Priority example
+
+Enable only ISS and SO-131. Move ISS to **Rank 1** and SO-131 to **Rank 2**. Assuming both have usable orbits, SAT makes the following choices when selecting a pass.
+
+| Passes at your location | SAT selects |
+| --- | --- |
+| Both satellites are above the horizon | ISS, because it ranks first |
+| Only SO-131 is above the horizon | SO-131, even though ISS ranks first |
+| Neither is visible yet | Whichever rises first. ISS wins a tie |
+
+To track **only ISS**, clear **Use** for every other satellite. [More about automatic selection](#how-automatic-selection-works)
+
+### Custom profiles
+
+Use **Edit** to change a profile or choose a preset. **Add** creates a disabled row. If all 20 slots are full, edit an unused row or use **Remove** to free a slot. Check the [profile fields and frequency limits](#profile-format-and-default-list) before saving. Some presets are historical or operate on a schedule. Check availability before use.
+
 ## IC-9700 quick start
+
+For [Windows Setup 1.5](#windows-setup-15-satellite-editor), use the graphical editor above. The steps below cover manual editing.
 
 SAT Tracker 0.73 ships with five FM profiles. **Enable 1–8 satellites at a time** in `IC-9700/Apps/SAT.CFG`. You can keep a longer list, for example 10–20 short rows, by putting `#` at the start of every unused row. The ninth active row makes the configuration invalid. The Apps panel selects passes automatically. There is no on-screen satellite picker in 0.73.
 
 1. Press **STOP**, wait for the radio settings to return, power off and put the SD card in your computer. Back up `SAT.CFG`.
 2. Open the file in a plain-text editor. In Windows Notepad, choose **Save as type → All files** if using Save As. Keep the name `SAT.CFG`, without a `.txt` extension. Use ASCII characters and save without a byte order mark (BOM).
-3. **To track only the ISS**, leave its row active and put `#` before the other four. To include SO-50 too, remove the `#` before SO-50. Move your preferred satellite higher in the file to give it priority when passes overlap.
+3. **To track only the ISS**, leave its row active and put `#` before every other satellite row. To include SO-50 too, remove the `#` before SO-50. Move your preferred satellite higher in the file to give it priority when passes overlap.
 
    ```text
    # NAME,NORAD,DOWNLINK_MHz,UPLINK_MHz,TX_CTCSS_Hz
