@@ -11,7 +11,7 @@ SAT Tracker selects FM satellite passes, calculates Doppler correction and adjus
 
 ## Firmware compatibility and test downloads
 
-**[Download Windows 11 Setup 1.4 (ZIP)](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-setup-1.4-windows11-preview/SAT-Tracker-Setup-1.4-Windows11.zip)** · [Setup release notes and checksums](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-setup-1.4-windows11-preview)
+**[Download Windows 11 Setup 1.5 (ZIP)](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-setup-1.5-windows11-preview/SAT-Tracker-Setup-1.5-Windows11.zip)** · [Setup release notes and checksums](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-setup-1.5-windows11-preview)
 
 Setup covers all five combinations below and needs no Python. Back up the entire SD card, extract the ZIP, run `SAT-Tracker-Setup.exe` and check the drive, model and firmware before clicking **Install**. Setup reads the ICAP files on the card. Verify the firmware on the radio separately.
 
@@ -26,6 +26,16 @@ For manual installation, choose the ZIP in the last column. Each row lists a **t
 | IC-705 J | 1.41 | `705J141_20261204v17` | [0.46 J ZIP](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.46-ic705-preview/SAT-046-705J-v14-v17-preview.zip) |
 
 **IC-705 E and J use different apps.** Each regional ZIP covers both v14 and v17. Use the named release assets above for previews. **Code → Download ZIP** contains the [older builds in the repository](#repository-builds).
+
+### Choose satellites and set priorities
+
+Windows Setup 1.5 includes a [graphical SAT.CFG editor](docs/CONFIG.md#windows-setup-15-satellite-editor) for IC-9700 E and IC-705 E/J. You can change the list without reinstalling SAT.
+
+1. With the radio off and the card backed up, select the correct drive and radio in Setup. Click **Edit satellites**.
+2. Tick **Use** for **1–8 satellites** from the 20 FM presets. Use **Move up** and **Move down** to set the order.
+3. Click **Save to SD card**, confirm the order and [refresh orbital data if needed](docs/CONFIG.md#windows-setup-15-satellite-editor). Safely eject the card.
+
+**Rank 1** wins when multiple enabled satellites with usable orbits are visible. If none are visible, SAT chooses the earliest rise. To follow only ISS, enable only ISS. [See the priority example](docs/CONFIG.md#priority-example).
 
 ### First test and diagnostic logs
 
