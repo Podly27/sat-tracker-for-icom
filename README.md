@@ -11,7 +11,7 @@ SAT Tracker selects FM satellite passes, calculates Doppler correction and adjus
 
 ## Firmware compatibility and test downloads
 
-**[Download Windows 11 Setup 1.5 (ZIP)](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-setup-1.5-windows11-preview/SAT-Tracker-Setup-1.5-Windows11.zip)** · [Setup release notes and checksums](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-setup-1.5-windows11-preview)
+**[Download Windows 11 Setup 1.6 (ZIP)](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-setup-1.6-windows11-preview/SAT-Tracker-Setup-1.6-Windows11.zip)** · [Setup release notes and checksums](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-setup-1.6-windows11-preview)
 
 Setup covers all five combinations below and needs no Python. Back up the entire SD card, extract the ZIP, run `SAT-Tracker-Setup.exe` and check the drive, model and firmware before clicking **Install**. Setup reads the ICAP files on the card. Verify the firmware on the radio separately.
 
@@ -19,7 +19,7 @@ For manual installation, choose the ZIP in the last column. Each row lists a **t
 
 | Radio | Icom base | SQ6EMM build | SAT Tracker preview |
 | --- | --- | --- | --- |
-| IC-9700 E | 1.50 | `9700E150_20261119v14` | [0.73 ZIP with Python installer](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.73-ic9700-preview/SAT-Tracker-IC9700-0.73-preview.zip) |
+| IC-9700 E | 1.50 | `9700E150_20261119v14` | [0.85 ZIP with Python installer](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.85-ic9700-preview/SAT-Tracker-IC9700-0.85-preview.zip) |
 | IC-705 E | 1.40 | `705E140_20261119v14` | [0.46 E ZIP](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.46-ic705-preview/SAT-046-705E-v14-v17-preview.zip) |
 | IC-705 E | 1.41 | `705E141_20261204v17` | [0.46 E ZIP](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.46-ic705-preview/SAT-046-705E-v14-v17-preview.zip) |
 | IC-705 J | 1.40 | `705J140_20261119v14` | [0.46 J ZIP](https://github.com/Podly27/sat-tracker-for-icom/releases/download/sat-0.46-ic705-preview/SAT-046-705J-v14-v17-preview.zip) |
@@ -29,18 +29,22 @@ For manual installation, choose the ZIP in the last column. Each row lists a **t
 
 ### Choose satellites and set priorities
 
-Windows Setup 1.5 includes a [graphical SAT.CFG editor](docs/CONFIG.md#windows-setup-15-satellite-editor) for IC-9700 E and IC-705 E/J. You can change the list without reinstalling SAT.
+Windows Setup 1.6 includes a [graphical SAT.CFG editor](docs/CONFIG.md#windows-setup-16-satellite-editor) for IC-9700 E and IC-705 E/J. You can change the list without reinstalling SAT.
 
 1. With the radio off and the card backed up, select the correct drive and radio in Setup. Click **Edit satellites**.
 2. Tick **Use** for **1–8 satellites** from the 20 FM presets. Use **Move up** and **Move down** to set the order.
-3. Click **Save to SD card**, confirm the order and [refresh orbital data if needed](docs/CONFIG.md#windows-setup-15-satellite-editor). Safely eject the card.
+3. Click **Save to SD card**, confirm the order and [refresh orbital data if needed](docs/CONFIG.md#windows-setup-16-satellite-editor). Safely eject the card.
 
 **Rank 1** wins when multiple enabled satellites with usable orbits are visible. If none are visible, SAT chooses the earliest rise. To follow only ISS, enable only ISS. [See the priority example](docs/CONFIG.md#priority-example).
 
 ### First test and diagnostic logs
 
-- **[IC-9700 E 0.73](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-0.73-ic9700-preview)** adds the 0A/3E AUX profile and retains FC/FC support and CI-V timeout diagnostics. Band exchange and restoration were tested in emulation. Check UTC and `SATPOS.CFG`, enable SAT/DUAL and record both VFOs and the selected side. Test in RX during a pass. After STOP, verify both VFOs and the original selection. If AUX changes unexpectedly, the bands may remain exchanged. Restore any differences manually before transmitting.
+- **[IC-9700 E 0.85](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-0.85-ic9700-preview)** includes SAT CHECK 0.62, AOS/LOS countdowns and automatic FM TONE/TSQL handling. It retains 0A/3E and FC/FC support. Check UTC and `SATPOS.CFG`, enable SAT/DUAL and record both VFOs and the selected side. Test in RX during a pass. After STOP, verify both VFOs and the original selection. If AUX changes unexpectedly, the bands may remain exchanged. Restore any differences manually before transmitting.
 - **[IC-705 E/J 0.46](https://github.com/Podly27/sat-tracker-for-icom/releases/tag/sat-0.46-ic705-preview)** supports GPS, manual position and AUTO fallback. **On v17, run CHECK only for the first test.** Stay in FM receive with SAT DECODE inactive. Open **MENU → SET → Apps → SAT 046 E** or **SAT 046 J**. No GPS fix is needed for CHECK. Note the result and press STOP. Hardware confirmation of the v17 CI-V and GPS checks is pending.
+
+**IC-9700 E FAST mode** — Both installers keep existing settings. Without `SATUI.CFG` the default is LIVE. To enable FAST, back up the existing file and copy `diagnostics/FAST/SATUI.CFG` from either ZIP to `IC-9700/Apps/SATUI.CFG` with the radio off. FAST can briefly defer new CI-V commands when Apps visibility changes while targeting one Doppler correction per second.
+
+**Known limitation** — Apps usually opened on the first tap but sometimes needed a second. STOP worked on the first tap. Work on touch responsiveness will continue. In the FAST receive test, SAT CHECK matched all 1,240 bytes after STOP, including MAIN TSQL and SUB TONE. Run SAT CHECK after STOP before changing settings or powering off. Band swaps may change stored band frequencies. Copy `SATCHK.LOG` separately.
 
 Before starting SAT again, return the card to Windows, click **Refresh** in Setup and select the correct card. Choose **Export both logs** on IC-9700 (`SATLIVE.LOG` and `SATNET.LOG`) or **Export SATDIAG.LOG** on IC-705. Check the detected version and log time. Review the ZIP in Documents before sharing. Keep position files, TLS state and card backups private.
 
@@ -89,7 +93,7 @@ tools/
 
 Development sources, analyses, diagnostic apps and logs remain local.
 
-Experimental software, without warranty. Predictions do not confirm that a satellite repeater is operational. Check its current operating information before transmitting. The owner tested startup and STOP restoration on an earlier IC-9700 build. The 0.73 preview still needs hardware confirmation.
+Experimental software, without warranty. Predictions do not confirm that a satellite repeater is operational. Check its current operating information before transmitting. The IC-9700 E test covered reception before ISS rise. Verify both VFOs before transmitting.
 
 ICAP and the required firmware are by [Dawid SQ6EMM](https://github.com/sq6emm/icom-custom-firmware). The IC-705 DECODE approach was inspired by [EA5JLJ's SKIM](https://github.com/ea5jlj/skim-ic705).
 
